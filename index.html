@@ -11,13 +11,21 @@
 :root{color-scheme:light dark;--bg:light-dark(#f4faf8,#0b1a1c);--card:light-dark(#ffffff,#122628);--ink:light-dark(#10282b,#e3f1ef);--mute:light-dark(#4d6a6d,#9cb8b6);--sea:#0f7c7a;--deep:light-dark(#0b4f5c,#0f3a40);--leaf:#5aa469;--sun:#f2b84b;--line:light-dark(#d5e7e4,#21403f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(17px*var(--fs))/1.75 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .wrap{max-width:720px;margin:0 auto}
-.draft{font-size:13px;color:var(--mute);padding:10px 18px;text-align:center}
+:root{--fs:1}:root[data-fs=s]{--fs:.88}:root[data-fs=l]{--fs:1.35}
+.fsz{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 14px;font-size:15px;color:var(--mute)}
+.fsz div{display:inline-flex;border:1.5px solid var(--sea);border-radius:12px;overflow:hidden}
+.fsz button{min-width:52px;min-height:44px;border:0;border-left:1.5px solid var(--sea);background:var(--card);color:var(--ink);font-weight:700;line-height:1;padding:0}
+.fsz button:first-child{border-left:0}
+.fsz button[data-f=s]{font-size:15px}.fsz button[data-f=m]{font-size:19px}.fsz button[data-f=l]{font-size:25px}
+.fsz button[aria-pressed=true]{background:var(--sea);color:#fff}
+.fsz button:focus-visible{outline-offset:-4px}
+.draft{font-size:calc(13px*var(--fs));color:var(--mute);padding:10px 18px;text-align:center}
 </style>
 </head>
 <body>
@@ -28,7 +36,7 @@ button{font:inherit;cursor:pointer}
 .hero .txt{position:absolute;inset:auto 0 0 0;padding:22px 20px 26px;background:linear-gradient(transparent,rgba(5,40,46,.9))}
 .hero small{font-size:14px;letter-spacing:.05em;opacity:.9}
 .hero h1{margin:4px 0 6px;font-size:clamp(32px,8vw,48px);line-height:1.08;font-weight:900}
-.hero p{margin:0;font-size:16px;opacity:.95}
+.hero p{margin:0;font-size:calc(16px*var(--fs));opacity:.95}
 .wave{display:block;width:100%;height:22px;background:var(--bg);margin-top:-1px}
 </style>
 <section id="home">
@@ -47,17 +55,18 @@ button{font:inherit;cursor:pointer}
  .list{list-style:none;margin:0;padding:6px 14px 10px;display:grid;gap:12px}
  .list a{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:96px}
  .list img{width:96px;height:76px;object-fit:cover;border-radius:10px;display:block}
- .list b{display:block;font-size:18px;line-height:1.3}
- .list span{display:block;font-size:14px;color:var(--mute);line-height:1.4;margin-top:3px}
+ .list b{display:block;font-size:calc(18px*var(--fs));line-height:1.3}
+ .list span{display:block;font-size:calc(14px*var(--fs));color:var(--mute);line-height:1.4;margin-top:3px}
  .list i{font-style:normal;color:var(--sea);font-weight:700;font-size:15px}
  .list b .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--sea);color:#fff;font-size:14px;font-weight:700;margin:0 6px 0 0;vertical-align:2px;line-height:1}
  </style>
  <div class="wrap">
   <div class="intro">
+   <div class="fsz" role="group" aria-label="字體大小"><span>字體大小</span><div><button type="button" data-f="s">小</button><button type="button" data-f="m">中</button><button type="button" data-f="l">大</button></div></div>
    <p>茄荖媽助圳自清乾隆年間開鑿，從烏溪引水，灌溉草屯與芬園的田園。這條路線串起取水口、分水汴頭、生態通道、宗祠與廟宇，帶你看見水圳如何與人一起生活。</p>
   </div>
   <ol class="list" id="list"></ol>
-  <p class="draft">試作版 v6：語音為手機內建合成語音。</p>
+  <p class="draft">試作版 v7：語音為手機內建合成語音。</p>
  </div>
 </section>
 
@@ -69,14 +78,14 @@ button{font:inherit;cursor:pointer}
 .pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#06262b}
 .pics figure{flex:0 0 100%;margin:0;position:relative;scroll-snap-align:start}
 .pics img{width:100%;height:min(62vw,420px);min-height:240px;object-fit:cover;display:block;background:#0b3a40}
-.pics figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 9px;font-size:14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.pics figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 9px;font-size:calc(14px*var(--fs));color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
 .pics{scrollbar-width:none}.pics::-webkit-scrollbar{display:none}
 .dots{display:flex;gap:6px;justify-content:center;padding:8px 0 0}
 .dots span{width:7px;height:7px;border-radius:50%;background:var(--line)}
 .dots span.on{background:var(--sea)}
 .body{padding:16px 18px 6px}
 .body h2{margin:4px 0 2px;font-size:clamp(30px,7.5vw,42px);line-height:1.1;font-weight:900}
-.body .tag{margin:0 0 16px;color:var(--sea);font-weight:700;font-size:18px}
+.body .tag{margin:0 0 16px;color:var(--sea);font-weight:700;font-size:calc(18px*var(--fs))}
 </style>
 <section id="stop">
  <nav class="top"><button id="back" type="button">← 全部導覽點</button><span class="pos" id="pos"></span></nav>
@@ -86,15 +95,16 @@ button{font:inherit;cursor:pointer}
   <div class="body">
    <h2 id="name"></h2>
    <p class="tag" id="tag"></p>
+   <div class="fsz" role="group" aria-label="字體大小"><span>字體大小</span><div><button type="button" data-f="s">小</button><button type="button" data-f="m">中</button><button type="button" data-f="l">大</button></div></div>
 
    <style>
    .audio{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--sea);color:#fff;border-radius:16px;padding:12px 14px;margin-bottom:18px}
    .audio .play{width:56px;height:56px;border-radius:50%;border:0;background:#fff;color:var(--sea);font-size:22px;font-weight:900;flex:none}
    .audio .lab{flex:1 1 140px;line-height:1.35}
-   .audio .lab b{display:block;font-size:17px}
-   .audio .lab small{font-size:13px;opacity:.9}
+   .audio .lab b{display:block;font-size:calc(17px*var(--fs))}
+   .audio .lab small{font-size:calc(13px*var(--fs));opacity:.9}
    .audio .spd{border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:999px;min-height:44px;padding:0 14px;font-size:15px}
-   .story{font-size:18px;line-height:1.95;margin:0 0 20px;text-align:justify}
+   .story{font-size:calc(18px*var(--fs));line-height:1.95;margin:0 0 20px;text-align:justify}
    .story p{margin:0 0 1em;text-indent:2em}
    .story .now{background:color-mix(in srgb,var(--sun) 45%,transparent);border-radius:3px}
    </style>
@@ -108,25 +118,25 @@ button{font:inherit;cursor:pointer}
    .wcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--sea);background:color-mix(in srgb,var(--sea) 8%,var(--card));color:var(--ink);border-radius:16px;padding:10px;margin:0 0 18px}
    .wcard[hidden]{display:none}
    .wcard img{width:84px;height:84px;border-radius:10px;object-fit:cover;flex:none}
-   .wcard b{display:block;font-size:17px;line-height:1.35}
-   .wcard small{display:block;color:var(--mute);font-size:14px;line-height:1.45;margin-top:2px}
+   .wcard b{display:block;font-size:calc(17px*var(--fs));line-height:1.35}
+   .wcard small{display:block;color:var(--mute);font-size:calc(14px*var(--fs));line-height:1.45;margin-top:2px}
    .wcard i{font-style:normal;margin-left:auto;font-size:22px;color:var(--sea);padding:0 6px}
    #wall{position:fixed;inset:0;z-index:25;background:var(--bg);overflow-y:auto;display:none;--soil:light-dark(#d9c7a3,#5a4b33);--grav:light-dark(#efe6d2,#3f3a30);--gravd:light-dark(#b9a885,#7d6f55);--wat:light-dark(#9fd3d0,#1d5a5c);--stone:light-dark(#c9cfcb,#8a938f);--stoned:light-dark(#7d8783,#4c5552);--conc:light-dark(#b8bcbb,#6c7270)}
    #wall.on{display:block}
-   #wall .bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--deep);color:#fff}
+   #wall .bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--deep);color:#fff;font-size:17px}
    #wall .bar button{min-height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.15);color:#fff;padding:0 14px}
    #wall .bar span{flex:1;font-weight:700}
    #wall .in{max-width:720px;margin:0 auto;padding:16px 18px 40px}
    #wall h2{font-size:28px;margin:4px 0 0;line-height:1.25}
    #wall .lead{color:var(--sea);font-weight:700;margin:0 0 14px}
-   #wall h3{font-size:20px;margin:24px 0 8px;padding-left:10px;border-left:5px solid var(--sea)}
-   #wall p{font-size:17px;line-height:1.9;margin:0 0 .8em;text-align:justify;text-indent:2em}
+   #wall h3{font-size:calc(20px*var(--fs));margin:24px 0 8px;padding-left:10px;border-left:5px solid var(--sea)}
+   #wall p{font-size:calc(17px*var(--fs));line-height:1.9;margin:0 0 .8em;text-align:justify;text-indent:2em}
    #wall .now{background:color-mix(in srgb,var(--sun) 45%,transparent);border-radius:3px}
    #wall figure{margin:6px 0 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
    #wall figure svg{display:block;width:100%;height:auto}
-   #wall figcaption{font-size:13px;color:var(--mute);text-align:center}
+   #wall figcaption{font-size:calc(13px*var(--fs));color:var(--mute);text-align:center}
    #wall .gal{margin-bottom:8px}
-   #wall .note{font-size:13px;color:var(--mute);margin-top:20px;text-indent:0}
+   #wall .note{font-size:calc(13px*var(--fs));color:var(--mute);margin-top:20px;text-indent:0}
    #lb{z-index:30}
    </style>
    <button class="wcard" id="wcard" type="button" hidden><img id="wthumb" alt=""><div><b id="wbtn"></b><small id="wsub"></small></div><i aria-hidden="true">›</i></button>
@@ -136,12 +146,12 @@ button{font:inherit;cursor:pointer}
    .slot svg{flex:none}
    .slot b{color:var(--ink);display:block;font-size:16px}
    .acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:18px 0 8px}
-   .acts a,.acts button{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:16px;font-weight:500;padding:0 10px;text-align:center}
+   .acts a,.acts button{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:calc(16px*var(--fs));font-weight:500;padding:0 10px;text-align:center}
    .acts .map{grid-column:1/-1;background:var(--deep);color:#fff;border:0}
    .acts [disabled]{opacity:.4;cursor:default}
    </style>
    <style>
-   .sec h3{font-size:20px;margin:22px 0 10px}
+   .sec h3{font-size:calc(20px*var(--fs));margin:22px 0 10px}
    .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
    .gal button{padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--line);aspect-ratio:4/3}
    .gal img{width:100%;height:100%;object-fit:cover;display:block}
@@ -149,7 +159,7 @@ button{font:inherit;cursor:pointer}
    #lb{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.92);display:none;flex-direction:column;justify-content:center;align-items:center;padding:16px}
    #lb.on{display:flex}
    #lb img{max-width:100%;max-height:78vh;object-fit:contain}
-   #lb p{color:#fff;font-size:15px;margin:10px 0 0;text-align:center}
+   #lb p{color:#fff;font-size:calc(15px*var(--fs));margin:10px 0 0;text-align:center}
    #lb button{position:absolute;top:10px;right:10px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:24px}
    </style>
    <section class="sec vid" id="vidSec" hidden><h3>影片</h3><div id="vid"></div></section>
@@ -163,13 +173,13 @@ button{font:inherit;cursor:pointer}
     <button id="next" type="button">下一站 →</button>
    </div>
   </div>
-  <p class="draft">試作版 v6・內容取自第二次期中修正報告，待定稿</p>
+  <p class="draft">試作版 v7・內容取自第二次期中修正報告，待定稿</p>
  </div>
 </section>
 
 <div id="wall" role="dialog" aria-modal="true" aria-labelledby="wt">
  <div class="bar"><button id="wx" type="button">← 返回</button><span id="wbar"></span><button id="wplay" type="button">▶ 朗讀</button></div>
- <div class="in"><h2 id="wt"></h2><p class="lead" id="wlead" style="text-indent:0"></p><div class="gal" id="wgal"></div><div id="wbody"></div>
+ <div class="in"><h2 id="wt"></h2><p class="lead" id="wlead" style="text-indent:0"></p><div class="fsz" role="group" aria-label="字體大小"><span>字體大小</span><div><button type="button" data-f="s">小</button><button type="button" data-f="m">中</button><button type="button" data-f="l">大</button></div></div><div class="gal" id="wgal"></div><div id="wbody"></div>
  <p class="note">試作版・工法說明參考現行砌石工程施工規範與日本國土交通省石積構造物資料；歷史內容取自第二次期中修正報告，待定稿</p></div>
 </div>
 
@@ -220,6 +230,10 @@ const S=[{"n": "渠首工", "tag": "三百年水脈的起點", "lat": 24.005031,
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+/* 字體大小：小、中、大；記住這支手機上次的選擇 */
+function setFs(f){document.documentElement.dataset.fs=f;document.querySelectorAll('.fsz button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));try{localStorage.setItem('jm-fs',f)}catch(e){}}
+{let f='m';try{f=localStorage.getItem('jm-fs')||'m'}catch(e){}setFs('sml'.includes(f)&&f.length===1?f:'m')}
+document.querySelectorAll('.fsz button').forEach(b=>b.onclick=()=>setFs(b.dataset.f));
 $('heroImg').src='img/s5_1.jpg';
 $('list').innerHTML=S.map((s,i)=>`<li><a href="#s${i+1}"><img src="${s.imgs[0].u}" alt="" loading="lazy"><div><b><span class="no">${i+1}</span>${esc(s.n)}</b><span>${esc(s.tag)}</span></div><i>→</i></a></li>`).join('');
 
